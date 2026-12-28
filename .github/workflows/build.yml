@@ -9,9 +9,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Install NDK and CMake
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16138531" "cmake;3.22.1"
       - run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: joyncon-apk
           path: app/build/outputs/apk/debug/*.apk
-          
