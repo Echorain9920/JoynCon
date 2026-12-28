@@ -449,8 +449,8 @@ void handle_abs(int role, int code, int value, DeviceCtx &ctx) {
     int outVal = (int) std::lround(centered * 32767.0);
     int outCode = (spec.kind == OutKind::STICK_LX) ? ABS_X
                 : (spec.kind == OutKind::STICK_LY) ? ABS_Y
-                : (spec.kind == OutKind::STICK_RX) ? ABS_RX
-                : ABS_RY;
+                : (spec.kind == OutKind::STICK_RX) ? ABS_Z
+                : ABS_RZ;
     emit(EV_ABS, outCode, outVal);
     emit(EV_SYN, SYN_REPORT, 0);
 }
@@ -547,16 +547,17 @@ bool create_uinput_device() {
         asetup.absinfo.fuzz = 0;
         ioctl(fd, UI_ABS_SETUP, &asetup);
     };
-    setup_abs(ABS_X, -32767, 32767, 1000);
+        setup_abs(ABS_X, -32767, 32767, 1000);
     setup_abs(ABS_Y, -32767, 32767, 1000);
-    setup_abs(ABS_RX, -32767, 32767, 1000);
-    setup_abs(ABS_RY, -32767, 32767, 1000);
+    setup_abs(ABS_Z, -32767, 32767, 1000);
+    setup_abs(ABS_RZ, -32767, 32767, 1000);
     setup_abs(ABS_HAT0X, -1, 1, 0);
     setup_abs(ABS_HAT0Y, -1, 1, 0);
     // min == 0 is what makes Android/Unity read these as unidirectional trigger axes (0.0-1.0)
     // rather than a symmetric joystick axis (-1.0-1.0).
-    setup_abs(ABS_Z, 0, 255, 0);
-    setup_abs(ABS_RZ, 0, 255, 0);
+    setup_abs(ABS_RX, 0, 255, 0);
+    setup_abs(ABS_RY, 0, 255, 0);
+    
 
     if (ioctl(fd, UI_DEV_CREATE) < 0) {
         std::lock_guard<std::mutex> lock(g_state_mutex);
